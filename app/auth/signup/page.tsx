@@ -60,7 +60,7 @@ export default function SignupPage() {
         router.push('/auth/login')
       }, 2000)
     } catch (err) {
-      setError('An unexpected error occurred')
+      setError(err instanceof Error ? err.message : 'An unexpected error occurred')
       console.error(err)
     } finally {
       setLoading(false)
